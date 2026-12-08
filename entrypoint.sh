@@ -1,17 +1,23 @@
 #!/bin/sh
 set -e
 
-# Hostless 注入 PORT 环境变量，xray 需要把端口写进配置
-PORT="${PORT:-10000}"
-echo "[entry] listening on port ${PORT}"
+PORT="${PORT:-8000}"
+echo "[entry] PORT=${PORT}"
 
 sed "s/__PORT__/${PORT}/g" /etc/xray/config.template.json > /etc/xray/config.json
-
-echo "[entry] config written:"
+echo "[entry] --- config ---"
 cat /etc/xray/config.json
+echo "[entry] --- starting xray ---"
 
-if [ -x /usr/local/bin/xray ]; then
-    exec /usr/local/bin/xray run -c /etc/xray/config.json
-else
-    exec xray run -c /etc/xray/config.json
+XRAY_BIN=""
+for p in /usr/bin/xray /usr/local/bin/xray /opt/xray/xray /xray; do
+  if [ -x "$p" ]; then XRAY_BIN="$p"; break; fi
+done
+if [ -z "$XRAY_BIN" ]; then
+  XRAY_BIN="$(command -v xray || true)"
 fi
+if [ -z "$XRAY_BIN" ]; then
+  echo "[entry] ERROR: xray binary not found"; ls -la /usr/bin | head -30; exit 1
+fi
+echo "[entry] using $XRAY_BIN"
+exec "$XRAY_BIN" run -c /etc/xray/config.json
