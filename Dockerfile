@@ -1,4 +1,4 @@
-FROM ghcr.io/xtls/xray-core:latest
+FROM teddysun/xray:latest
 
 COPY config.template.json /etc/xray/config.template.json
 COPY entrypoint.sh /entrypoint.sh
