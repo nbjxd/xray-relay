@@ -4,9 +4,9 @@
   },
   "inbounds": [
     {
-      "tag": "xhttp-in",
+      "tag": "ws-in",
       "listen": "0.0.0.0",
-      "port": __PORT__,
+      "port": "__PORT__",
       "protocol": "vless",
       "settings": {
         "clients": [
@@ -18,11 +18,10 @@
         "decryption": "none"
       },
       "streamSettings": {
-        "network": "xhttp",
+        "network": "ws",
         "security": "none",
-        "xhttpSettings": {
-          "path": "/xh4k9/",
-          "mode": "auto"
+        "wsSettings": {
+          "path": "/wsx7k9"
         }
       },
       "sniffing": {
